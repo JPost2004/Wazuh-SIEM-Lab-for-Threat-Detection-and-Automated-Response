@@ -1,5 +1,5 @@
 # Wazuh-SIEM-Lab-for-Threat-Detection-and-Automated-Response
-This System Information and Event Management lab uses Wazuh to monitor Windows and Ubuntu endpoints. The Wazuh dashboard tracks failed logins and account changes, while custom rules flag Windows Guest account activation and automatically block the source IP after repeated failed SSH logins.
+This System Information and Event Management lab uses Wazuh to monitor Windows and Ubuntu agents. The Wazuh dashboard tracks failed logins and account changes, while custom rules flag Windows Guest account activation and automatically block the source IP after repeated failed SSH logins.
 
 # Setup Wazuh server and enable archives
 Install VMware Workstation and download ubuntu ISO
@@ -14,7 +14,7 @@ Install Wazuh and open the dashboard
 3.  open the wazuh dashboard in a browser using the ip address
    
 Enable archives in Wazuh
-1. In the Ubuntu SSH session, switch to root
+1. in the Ubuntu SSH session, switch to root
 2. enter ls -la /ver/ossec 
 3. enter cd /var/ossec/etc
 4. enter ls and look for ossec.conf file
@@ -28,7 +28,24 @@ Enable archives in Wazuh
 12. restart filebeat by entering systemctl restart filebeat.service
 
 Show archives in the dashboard
-1. Open the dashboard menu > Dashboard Management > Index patterns > Create index pattern.
-2. Enter wazuh-archives in the search bar and it should match 1 source of wazuh-archives-4.x
-3. Choose next step > Choose timestamp as the time field > create the index pattern.
-4. Open Explore > Discover > Select wazuh-archives from the dropdown to see archived events.
+1. open the dashboard menu > Dashboard Management > Index patterns > Create index pattern.
+2. enter wazuh-archives in the search bar and it should match 1 source of wazuh-archives-4.x
+3. choose next step > Choose timestamp as the time field > create the index pattern.
+4. open Explore > Discover > Select wazuh-archives from the dropdown to see archived events.
+
+# Set up Windows and Ubuntu agents and install Sysmon on them
+Download Windows ISO and install VM's
+1. download windows 10 ISO from microsoft.com
+2. create windows 10 VM and make it a offline account
+3. create another ubuntu server VM with SSH installed
+
+Install the Windows agent
+1. in Wazuh, select deploy new agent then MSI in the windows box
+2. enter your ip from the windows VM and enter the agent name
+3. open powershell as a administrator in the windows VM and copy paste the install command from wazuh
+4. copy paste the start command from wazuh into powershell
+5. click back to agent list and you should see the windows agent
+
+Install the Ubuntu agent
+1. click deploy new agent then DEB amd64 in the linux box
+2. 
