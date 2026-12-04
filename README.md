@@ -48,4 +48,22 @@ Install the Windows agent
 
 Install the Ubuntu agent
 1. click deploy new agent then DEB amd64 in the linux box
-2. 
+2. SSH into the ubuntu agent
+3. copy paste the install command from wazuh
+4. copy paste the start command from wazuh
+5. click back to agent list to see ubuntu agent<img width="1919" height="939" alt="Wazuh Agents Setup" src="https://github.com/user-attachments/assets/2147ab2e-a48a-4d56-a525-f799a35ed23e" />
+
+
+Install Sysmon on Windows
+1. in the windows VM, open a browser and search sysmon microsoft
+2. click the learn.microsoft link and download sysmon
+3. download a sysmon configuration (i used https://github.com/olafhartong/sysmon-modular)
+4. extract sysmon file and drop the sysmon configuration into the extracted sysmon folder
+5. copy the file path and go to it in powershell
+6. install sysmon using the config file downloaded (my command was .\Sysmon.exe -i .\sysmonconfig.xml)
+7. open notepad as administrator and open the ossec.conf file
+8. create a new log analysis setting by copying and pasting a existing one and pointing it at sysmon (did this by opening event viewer, going to application and services, microsoft, windows, sysmon, open the log and copy the name, paste the name between the location pointers)
+9. save and restart wazuh in services
+
+Install Sysmon on Linux
+1. 
